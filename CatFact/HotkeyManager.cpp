@@ -22,8 +22,8 @@ int HotkeyManager::Register(wxFrame* frame, int modifiers, int vk, std::function
 {
 	int id = nextHotkeyId_++;
 	
-	if(!frame->RegisterHotKey(id, modifiers, vk)) {
-		// Registration failed, return an error code (e.g., -1)
+	if(!frame->RegisterHotKey(id, modifiers, vk)) {	
+		wxLogStatus("Hotkey registration failed: " + (char)vk);
 		id--;
 		return -1;
 	}

@@ -69,7 +69,7 @@
       <Filter>Source Files\Core</Filter>
     </ClCompile>
     <ClCompile Include="FallbackFacts.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\Core</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

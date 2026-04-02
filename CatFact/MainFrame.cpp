@@ -16,7 +16,7 @@ MainFrame::MainFrame(const wxString& title, const wxSize& windowSize, const AppC
 		if (isCatFactActive_) {
 			context_.inputSender.ReleaseModifiers();
 			context_.inputSender.SendEnter();
-			std::string fact = context_.factManager.GetRandomFact();
+			std::string fact = context_.factManager.GetRandomFact("CatFacts");
 			context_.inputSender.SendStringInput(fact);
 			context_.inputSender.SendEnter(5);
 		}
@@ -26,7 +26,7 @@ MainFrame::MainFrame(const wxString& title, const wxSize& windowSize, const AppC
 		wxLogStatus("Hotkey Action Triggered: Alt+F");
 		if (isCatFactActive_) {
 			context_.inputSender.ReleaseModifiers();
-			std::string fact = context_.factManager.GetRandomFact();
+			std::string fact = context_.factManager.GetRandomFact("CatFacts");
 			context_.inputSender.SendStringInput(fact);
 		}
 		});
@@ -73,7 +73,7 @@ void MainFrame::OnTestButtonClicked(wxCommandEvent& event) {
 	wxLogStatus("Test button clicked");
 	testTextCtrl_->SetFocus();
 	testTextCtrl_->SetValue("");
-	std::string fact = context_.factManager.GetRandomFact();
+	std::string fact = context_.factManager.GetRandomFact("CatFacts");
 	context_.inputSender.SendStringInput(fact);
 }
 
@@ -81,6 +81,7 @@ void MainFrame::OnToggleCatFactButtonClicked(wxCommandEvent& event) {
 	isCatFactActive_ = !isCatFactActive_;
 	if (isCatFactActive_) {
 		toggleCatFactButton_->SetLabel("Stop Fact");
+		//context_.factManager.LoadFacts();
 		wxLogStatus("CatFact active");
 	}
 	else {
@@ -136,6 +137,7 @@ void MainFrame::CreateHotkeyInfopanel(wxPanel* panel, const wxSize& size, const 
 	hotkeyIGLabelText->BeginBold();
 	hotkeyIGLabelText->WriteText("Hotkey 1: ");
 	hotkeyIGLabelText->EndBold();
+	hotkeyIGLabelText->WriteText("(In-Game): ");
 
 	hotkeyIGLabelText->BeginTextColour(*wxBLUE);
 	hotkeyIGLabelText->BeginItalic();
@@ -194,8 +196,9 @@ void MainFrame::CreateHotkeyInfopanel(wxPanel* panel, const wxSize& size, const 
 	// Hotkey 1 Label
 	hotkeyGELabelText->BeginTextColour(*wxBLACK);
 	hotkeyGELabelText->BeginBold();
-	hotkeyGELabelText->WriteText("Hotkey 2: ");
+	hotkeyGELabelText->WriteText("Hotkey 2 ");
 	hotkeyGELabelText->EndBold();
+	hotkeyGELabelText->WriteText("(General): ");
 
 	hotkeyGELabelText->BeginTextColour(*wxBLUE);
 	hotkeyGELabelText->BeginItalic();
