@@ -10,7 +10,6 @@
 
 namespace fs = std::filesystem;
 
-
 FactManager::FactManager() {
 	InitializeFacts();
 	InitializeRandomGenerator();
@@ -27,24 +26,22 @@ std::vector<std::string>& FactManager::GetSetNames()
 }
 
 std::string FactManager::GetRandomFact(const std::string& setName)
-{
-	std::uniform_int_distribution<>* distribution = GetSetDistribution(setName);
-	if (distribution == nullptr)
+{	
+	if (!generator_)
 	{
 		// static log failure
 		return std::string{};
-	}
-	if (!generator_)
-	{
-		return std::string{};
-	}
-	int randomIndex = (*distribution)(*generator_);
+	}	
 
 	auto it = factSets_.find(setName);
 	if (it != factSets_.end())
 	{
-		auto &set = it->second;
-		if (!set.empty() && randomIndex >= 0 && static_cast<size_t>(randomIndex) < set.size())
+		std::vector<std::string>& set = it->second;
+
+		std::uniform_int_distribution<> distribution (0, set.size() - 1);
+		int randomIndex = distribution(*generator_);
+
+		if (!set.empty() && randomIndex >= 0 && randomIndex < set.size())
 		{
 			return set[randomIndex];
 		}
@@ -64,35 +61,8 @@ void FactManager::InitializeFacts()
 
 void FactManager::InitializeRandomGenerator()
 {
-	generator_ = std::make_unique<std::mt19937>(rd_());
-	distributions_ = std::unordered_map<std::string, std::unique_ptr<std::uniform_int_distribution<>>>{};
-
-	InitializeSetRandomDistributions();
-}
-
-void FactManager::InitializeSetRandomDistributions()
-{
-	distributions_.clear();
-	// factSets must be loaded at this point
-	for (const std::pair<std::string, std::vector<std::string>> & set : factSets_)
-	{
-		if (!set.second.empty())
-		{
-			distributions_[set.first] = std::make_unique<std::uniform_int_distribution<>>(0, static_cast<int>(set.second.size() - 1));
-		}
-	}
-}
-
-std::uniform_int_distribution<>* FactManager::GetSetDistribution(const std::string& setName)
-{
-	if (distributions_.count(setName))
-	{
-		return distributions_[setName].get();
-	}
-	else
-	{
-		return nullptr;
-	}
+	std::random_device rd;
+	generator_ = std::make_unique<std::mt19937>(rd());
 }
 
 bool FactManager::LoadFacts()
@@ -100,14 +70,13 @@ bool FactManager::LoadFacts()
 	factSets_.clear();
 	setNames_.clear();
 
-	bool loadSuccessful = LoadFileFacts(); // load facts from directory
+	// -------------------------------- Use fallback set for now --------------------------------------------
+	bool loadSuccessful = false;//LoadFactSetsFromFiles(); // load facts from directory 
 
 	if (!loadSuccessful) // if that fails, load fallback facts
 	{
 		LoadFallbackFacts();
 	}
-
-	InitializeSetRandomDistributions();
 
 	return loadSuccessful;
 }
@@ -129,17 +98,16 @@ bool FactManager::ReadFile(std::string path, std::vector<std::string>& lines)
 	return false;
 }
 
-bool FactManager::LoadFileFacts()
+bool FactManager::LoadFactSetsFromFiles()
 {
 	std::vector<fs::path> files {};
-
 	// ---------------------------------------------------------
 	// find fact files
 
 	fs::path factsPath = fs::current_path() / "Facts";
 	if (fs::exists(factsPath) && fs::is_directory(factsPath))
 	{
-		for (const auto& file : fs::directory_iterator(factsPath))
+		for (const auto file : fs::directory_iterator(factsPath))
 		{
 			if (file.is_regular_file() && file.path().extension() == ".txt")
 			{
@@ -153,7 +121,7 @@ bool FactManager::LoadFileFacts()
 	}
 	// ----------------------------------------------------------
 	// load found files
-	for (auto filePath : files)
+	for (fs::path filePath : files)
 	{
 		std::vector<std::string> lines{};
 		if (ReadFile(filePath.string(), lines))

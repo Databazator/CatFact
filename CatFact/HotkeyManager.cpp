@@ -40,12 +40,9 @@ void HotkeyManager::Unregister(wxFrame* frame, int hotkeyId)
 
 void HotkeyManager::UnregisterAllHotkeys(wxFrame* frame)
 {
-	std::vector<int> keys;
-	keys.reserve(hotkeyActions_.size());
-
 	for (std::pair<int, HotkeyAction> kv : hotkeyActions_)
 	{
-		Unregister(frame, kv.first);
+		frame->UnregisterHotKey(kv.first);
 	}
 
 	hotkeyActions_.clear();

@@ -7,18 +7,17 @@
 #include "FactManager.h"
 #include "InputSender.h"
 
-using namespace std;
-
 wxIMPLEMENT_APP(App);
 
 bool App::OnInit() {
-	this->factManager_ = make_unique<FactManager>();
-	this->inputSender_ = make_unique<InputSender>();
-	this->hotkeyManager_ = make_unique<HotkeyManager>();
-	this->configManager_ = make_unique<ConfigManager>();
-	AppContext context{ *factManager_, *hotkeyManager_, *inputSender_, *configManager_ };
+	this->factManager_ = std::make_unique<FactManager>();
+	this->inputSender_ = std::make_unique<InputSender>();
+	this->hotkeyManager_ = std::make_unique<HotkeyManager>();
+	this->configManager_ = std::make_unique<ConfigManager>();
 
-	MainFrame* mainFrame = new MainFrame("Cat Fact", defaultWindowSize_, context);
+	this->context_ = std::make_unique<AppContext>(*factManager_, *hotkeyManager_, *inputSender_, *configManager_);
+
+	MainFrame* mainFrame = new MainFrame("Cat Fact", defaultWindowSize_, *context_);
 	if (!mainFrame) {
 		wxLogError("Failed to create main window");
 		return false;

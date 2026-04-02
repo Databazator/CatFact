@@ -11,10 +11,8 @@ class FactManager
 	//std::string statusMessage_;
 	std::unordered_map<std::string, std::vector<std::string >> factSets_;
 	std::vector<std::string> setNames_;
-
-	std::random_device rd_;
-	std::unique_ptr<std::mt19937> generator_;
-	std::unordered_map<std::string, std::unique_ptr<std::uniform_int_distribution<>>> distributions_;
+	
+	std::unique_ptr<std::mt19937> generator_;	
 public:
 	FactManager();
 	std::string GetRandomFact(const std::string& setName);
@@ -24,9 +22,7 @@ public:
 private:
 	void InitializeFacts();
 	void InitializeRandomGenerator();
-	void InitializeSetRandomDistributions();
-	std::uniform_int_distribution<>* GetSetDistribution(const std::string& set);
 	bool ReadFile(std::string path, std::vector<std::string>& lines);
-	bool LoadFileFacts();
+	bool LoadFactSetsFromFiles();
 	void LoadFallbackFacts();
 };

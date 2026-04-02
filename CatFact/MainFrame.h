@@ -23,7 +23,7 @@ class MainFrame : public wxFrame
 	wxButton* testButton_;
 	wxTextCtrl* testTextCtrl_;
 public:
-	MainFrame(const wxString& title, const wxSize& windowSize, const AppContext context);
+	MainFrame(const wxString& title, const wxSize& windowSize, const AppContext& context);
 	~MainFrame();
 private:
 	void CreateUI();

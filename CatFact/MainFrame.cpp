@@ -5,18 +5,20 @@
 #include <string>
 #include <iostream>
 
-MainFrame::MainFrame(const wxString& title, const wxSize& windowSize, const AppContext context) : wxFrame(nullptr, wxID_ANY, title), windowSize_(windowSize), context_(context) {
+const std::string DEFAULT_SET_NAME = "DefaultFacts";
+
+MainFrame::MainFrame(const wxString& title, const wxSize& windowSize, const AppContext& context) : wxFrame(nullptr, wxID_ANY, title), windowSize_(windowSize), context_(context) {
 	CreateUI();
 
 	this->Bind(wxEVT_HOTKEY, &MainFrame::OnHotkeyActivated, this);
-
+	
 	// fixed hotkey registration -- In-game one and pure print
 	context_.hotkeyManager.Register(this, MOD_ALT | MOD_NOREPEAT, 'Q', [this]() {
 		wxLogStatus("Hotkey Action Triggered: Alt+Q");
 		if (isCatFactActive_) {
 			context_.inputSender.ReleaseModifiers();
 			context_.inputSender.SendEnter();
-			std::string fact = context_.factManager.GetRandomFact("CatFacts");
+			std::string fact = context_.factManager.GetRandomFact(DEFAULT_SET_NAME);
 			context_.inputSender.SendStringInput(fact);
 			context_.inputSender.SendEnter(5);
 		}
@@ -24,13 +26,14 @@ MainFrame::MainFrame(const wxString& title, const wxSize& windowSize, const AppC
 
 	context_.hotkeyManager.Register(this, MOD_ALT | MOD_NOREPEAT, 'F', [this]() {
 		wxLogStatus("Hotkey Action Triggered: Alt+F");
-		if (isCatFactActive_) {
+		if (isCatFactActive_)
+		{
 			context_.inputSender.ReleaseModifiers();
-			std::string fact = context_.factManager.GetRandomFact("CatFacts");
+			std::string fact = context_.factManager.GetRandomFact(DEFAULT_SET_NAME);
 			context_.inputSender.SendStringInput(fact);
 		}
 		});
-	wxLogStatus("Hotkeys Registered: Alt+Q & Alt+F");
+	wxLogStatus("Hotkeys Registered: Alt+Q & Alt+F");	
 }
 
 MainFrame::~MainFrame()
@@ -73,15 +76,16 @@ void MainFrame::OnTestButtonClicked(wxCommandEvent& event) {
 	wxLogStatus("Test button clicked");
 	testTextCtrl_->SetFocus();
 	testTextCtrl_->SetValue("");
-	std::string fact = context_.factManager.GetRandomFact("CatFacts");
+	std::string fact = context_.factManager.GetRandomFact(DEFAULT_SET_NAME);
 	context_.inputSender.SendStringInput(fact);
+
+
 }
 
 void MainFrame::OnToggleCatFactButtonClicked(wxCommandEvent& event) {
 	isCatFactActive_ = !isCatFactActive_;
 	if (isCatFactActive_) {
 		toggleCatFactButton_->SetLabel("Stop Fact");
-		//context_.factManager.LoadFacts();
 		wxLogStatus("CatFact active");
 	}
 	else {
@@ -144,11 +148,11 @@ void MainFrame::CreateHotkeyInfopanel(wxPanel* panel, const wxSize& size, const 
 	hotkeyIGLabelText->WriteText("Alt + Q");
 	hotkeyIGLabelText->EndItalic();
 	hotkeyIGLabelText->EndTextColour();
-	
+
 	hotkeyIGLabelText->WriteText("\n");
 	// ------------------------------------------------------
 	// Hotkey 1 first line
-	hotkeyIGLabelText->BeginTextColour(*wxBLACK);	
+	hotkeyIGLabelText->BeginTextColour(*wxBLACK);
 	hotkeyIGLabelText->WriteText("- Inputs ");
 
 	hotkeyIGLabelText->BeginTextColour(*wxBLUE);
@@ -156,7 +160,7 @@ void MainFrame::CreateHotkeyInfopanel(wxPanel* panel, const wxSize& size, const 
 	hotkeyIGLabelText->WriteText("Enter");
 	hotkeyIGLabelText->EndItalic();
 	hotkeyIGLabelText->EndTextColour();
-	
+
 	hotkeyIGLabelText->WriteText("\n");
 	// ------------------------------------------------------
 	// Hotkey 1 seconds line
@@ -216,6 +220,6 @@ void MainFrame::CreateHotkeyInfopanel(wxPanel* panel, const wxSize& size, const 
 	hotkeyGELabelText->BeginItalic();
 	hotkeyGELabelText->WriteText("Fact");
 	hotkeyGELabelText->EndItalic();
-	hotkeyGELabelText->EndTextColour();	
-	
+	hotkeyGELabelText->EndTextColour();
+
 }
