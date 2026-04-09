@@ -7,7 +7,10 @@
 
 const std::string DEFAULT_SET_NAME = "DefaultFacts";
 
-MainFrame::MainFrame(const wxString& title, const wxSize& windowSize, const AppContext& context) : wxFrame(nullptr, wxID_ANY, title), windowSize_(windowSize), context_(context) {
+MainFrame::MainFrame(const wxString& title, const wxSize& windowSize, const AppContext& context) 
+	: wxFrame(nullptr, wxID_ANY, title ,wxDefaultPosition, wxDefaultSize, wxDEFAULT_FRAME_STYLE & ~(wxRESIZE_BORDER | wxMAXIMIZE_BOX)),
+	windowSize_(windowSize), context_(context) {
+
 	CreateUI();
 
 	this->Bind(wxEVT_HOTKEY, &MainFrame::OnHotkeyActivated, this);
@@ -23,7 +26,7 @@ MainFrame::MainFrame(const wxString& title, const wxSize& windowSize, const AppC
 			context_.inputSender.SendEnter(5);
 		}
 		});
-
+	
 	context_.hotkeyManager.Register(this, MOD_ALT | MOD_NOREPEAT, 'F', [this]() {
 		wxLogStatus("Hotkey Action Triggered: Alt+F");
 		if (isCatFactActive_)
@@ -42,21 +45,22 @@ MainFrame::~MainFrame()
 }
 
 void MainFrame::CreateUI() {
-	wxPanel* panel = new wxPanel(this, wxID_ANY);
+	mainPanel_ = new wxPanel(this, wxID_ANY);
 
 	int width, height;
 	this->GetSize(&width, &height);
 	int buttonWidth = 100;
 
-	toggleCatFactButton_ = new wxButton(panel, wxID_ANY, "Start Fact", wxPoint(windowSize_.x / 2 - buttonWidth / 2, 30), wxSize(buttonWidth, 50));
+	toggleCatFactButton_ = new wxButton(mainPanel_, wxID_ANY, "Start Fact", wxPoint(windowSize_.x / 2 - buttonWidth / 2, 30), wxSize(buttonWidth, 50));
 	toggleCatFactButton_->Bind(wxEVT_BUTTON, &MainFrame::OnToggleCatFactButtonClicked, this);
 
-	//this->CreateTestUI(panel, windowSize_);
-	this->CreateHotkeyInfopanel(panel, windowSize_, 100);
+	//this->CreateTestUI(mainPanel_, windowSize_);
+	this->CreateStaticHotkeyInfopanel(mainPanel_, windowSize_, 100);	
 
 	this->CreateMenu();
 	CreateStatusBar();
 }
+
 
 void MainFrame::OnHotkeyActivated(wxKeyEvent& event)
 {
@@ -79,7 +83,8 @@ void MainFrame::OnTestButtonClicked(wxCommandEvent& event) {
 	std::string fact = context_.factManager.GetRandomFact(DEFAULT_SET_NAME);
 	context_.inputSender.SendStringInput(fact);
 
-
+	this->CreateHotkeyPanel(hotkeysPanel_, hotkeysSizer_);
+	this->CreateHotkeyPanel(hotkeysPanel2_, hotkeysSizer2_);
 }
 
 void MainFrame::OnToggleCatFactButtonClicked(wxCommandEvent& event) {
@@ -96,10 +101,10 @@ void MainFrame::OnToggleCatFactButtonClicked(wxCommandEvent& event) {
 
 void MainFrame::CreateTestUI(wxPanel* panel, const wxSize& size)
 {
-	testButton_ = new wxButton(panel, wxID_ANY, "Test Fact", wxPoint(windowSize_.x / 2 - 100 / 2, 100), wxSize(100, -1));
+	testButton_ = new wxButton(panel, wxID_ANY, "Test Fact", wxPoint(windowSize_.x / 2 - 100 / 2, 200), wxSize(100, -1));
 	testButton_->Bind(wxEVT_BUTTON, &MainFrame::OnTestButtonClicked, this);
 
-	testTextCtrl_ = new wxTextCtrl(panel, wxID_ANY, "", wxPoint(10, 130), wxSize(windowSize_.x - 20, -1));
+	testTextCtrl_ = new wxTextCtrl(panel, wxID_ANY, "", wxPoint(10, 235), wxSize(windowSize_.x - 20, -1));
 	testTextCtrl_->Bind(wxEVT_TEXT, &MainFrame::OnTestTextFieldChanged, this);
 }
 
@@ -124,8 +129,47 @@ void MainFrame::CreateMenu() {
 		});
 }
 
-void MainFrame::CreateHotkeyInfopanel(wxPanel* panel, const wxSize& size, const int vertOffset)
+void MainFrame::CreateHotkeyPanel(wxPanel* panel, wxBoxSizer* sizer)
+{	
+	sizer->Clear(true);
+	for (int i = 0; i < temp; i++)
+	{
+		wxButton* btn = new wxButton(panel, wxID_ANY, "Btn " + std::to_string(i), wxDefaultPosition, wxSize(80, 30));
+		sizer->Add(btn, 0);
+	}
+	temp++;
+	panel->Layout();
+}
+
+
+void MainFrame::CreateHotkeyPanels()
 {
+	mainSizer_ = new wxBoxSizer(wxHORIZONTAL);
+	hotkeyPanels_ = std::vector<std::unique_ptr<HotkeyPanel>>();
+
+	hotkeyPanels_.push_back(std::make_unique<HotkeyPanel>(mainPanel_, 100, MOD_ALT | MOD_NOREPEAT, 'Q'));
+	hotkeyPanels_.push_back(std::make_unique<HotkeyPanel>(mainPanel_, 100, MOD_ALT | MOD_NOREPEAT, 'F'));
+
+	for (auto& panel : hotkeyPanels_)
+	{
+		panel->SetFactSetNames(context_.factManager.GetSetNames());
+		panel->CreatePanelUI();
+	}
+
+	wxPanel* h1Panel = hotkeyPanels_[0]->GetPanel();
+	wxPanel* h2Panel = hotkeyPanels_[1]->GetPanel();
+
+	mainSizer_->Add(h1Panel, 1, wxEXPAND | wxALL, 5);
+	mainSizer_->Add(h2Panel, 1, wxEXPAND | wxALL, 5);
+
+	mainPanel_->SetSizer(mainSizer_);
+}
+
+void MainFrame::CreateStaticHotkeyInfopanel(wxPanel* panel, const wxSize& size, const int vertOffset)
+{
+	wxChoice* choise = new wxChoice(panel, wxID_ANY, wxPoint(80, vertOffset), wxSize(80, 35));
+	choise->Set(context_.factManager.GetSetNames());	
+
 	// explicit hotkey info before user config is done
 	wxRichTextCtrl* hotkeyIGLabelText = new wxRichTextCtrl(
 		panel,

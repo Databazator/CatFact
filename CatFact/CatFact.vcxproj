@@ -135,7 +135,12 @@
     <ClInclude Include="ConfigManager.h" />
     <ClInclude Include="FactManager.h" />
     <ClInclude Include="FallbackFacts.h" />
+    <ClInclude Include="HotkeyInputFactRow.h" />
+    <ClInclude Include="HotkeyInputKeyRow.h" />
+    <ClInclude Include="HotkeyPanel.h" />
     <ClInclude Include="HotkeyManager.h" />
+    <ClInclude Include="HotkeyPanelDynamicRow.h" />
+    <ClInclude Include="HotkeyTitleRow.h" />
     <ClInclude Include="InputSender.h" />
     <ClInclude Include="MainFrame.h" />
   </ItemGroup>
@@ -144,7 +149,12 @@
     <ClCompile Include="ConfigManager.cpp" />
     <ClCompile Include="FactManager.cpp" />
     <ClCompile Include="FallbackFacts.cpp" />
+    <ClCompile Include="HotkeyInputFactRow.cpp" />
+    <ClCompile Include="HotkeyInputKeyRow.cpp" />
+    <ClCompile Include="HotkeyPanel.cpp" />
     <ClCompile Include="HotkeyManager.cpp" />
+    <ClCompile Include="HotkeyPanelDynamicRow.cpp" />
+    <ClCompile Include="HotkeyTitleRow.cpp" />
     <ClCompile Include="InputSender.cpp" />
     <ClCompile Include="MainFrame.cpp" />
   </ItemGroup>

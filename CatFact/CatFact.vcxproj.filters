@@ -25,6 +25,18 @@
     <Filter Include="Header Files\UI">
       <UniqueIdentifier>{d0dc0355-eb18-4186-b72a-ab908514f3a7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\UI\HotkeyPanel">
+      <UniqueIdentifier>{0d94038d-f6d6-42ff-8d84-5150caf60e5c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\UI\HotkeyPanel\Rows">
+      <UniqueIdentifier>{2a89c214-608f-4991-a501-d91adecb335e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\UI\HotkeyPanel">
+      <UniqueIdentifier>{8a0655bb-201e-4d76-9f53-a504c643a672}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\UI\HotkeyPanel\Rows">
+      <UniqueIdentifier>{8e073ecb-d2c5-4a9f-a75c-7d7f375349dd}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="App.h">
@@ -48,6 +60,21 @@
     <ClInclude Include="FallbackFacts.h">
       <Filter>Header Files\Core</Filter>
     </ClInclude>
+    <ClInclude Include="HotkeyInputFactRow.h">
+      <Filter>Header Files\UI\HotkeyPanel\Rows</Filter>
+    </ClInclude>
+    <ClInclude Include="HotkeyPanelDynamicRow.h">
+      <Filter>Header Files\UI\HotkeyPanel\Rows</Filter>
+    </ClInclude>
+    <ClInclude Include="HotkeyTitleRow.h">
+      <Filter>Header Files\UI\HotkeyPanel\Rows</Filter>
+    </ClInclude>
+    <ClInclude Include="HotkeyPanel.h">
+      <Filter>Header Files\UI\HotkeyPanel</Filter>
+    </ClInclude>
+    <ClInclude Include="HotkeyInputKeyRow.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="MainFrame.cpp">
@@ -70,6 +97,21 @@
     </ClCompile>
     <ClCompile Include="FallbackFacts.cpp">
       <Filter>Source Files\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="HotkeyPanel.cpp">
+      <Filter>Source Files\UI\HotkeyPanel</Filter>
+    </ClCompile>
+    <ClCompile Include="HotkeyTitleRow.cpp">
+      <Filter>Source Files\UI\HotkeyPanel\Rows</Filter>
+    </ClCompile>
+    <ClCompile Include="HotkeyPanelDynamicRow.cpp">
+      <Filter>Source Files\UI\HotkeyPanel\Rows</Filter>
+    </ClCompile>
+    <ClCompile Include="HotkeyInputFactRow.cpp">
+      <Filter>Source Files\UI\HotkeyPanel\Rows</Filter>
+    </ClCompile>
+    <ClCompile Include="HotkeyInputKeyRow.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
