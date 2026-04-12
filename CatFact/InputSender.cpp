@@ -38,6 +38,14 @@ void InputSender::SendEnter(int sleepDurationMs)
     std::this_thread::sleep_for(std::chrono::milliseconds(sleepDurationMs));
 }
 
+void InputSender::SendUnicode(const WORD& key, int sleepDurationMs)
+{
+    SendKey({ KeyType::Unicode, key }, false);
+    SendKey({ KeyType::Unicode, key }, true);
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(sleepDurationMs));
+}
+
 void InputSender::PrepareKeyInput(const Key& key, bool keyUp, INPUT& input)
 {
     input.type = INPUT_KEYBOARD;

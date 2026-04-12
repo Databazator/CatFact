@@ -1,17 +1,19 @@
 #pragma once
 #include <wx/wx.h>
-class HotkeyPanelDynamicRow
+#include "InputCommand.h"
+#include "HotkeyData.h"
+class HotkeyPanelDynamicRow: public wxPanel
 {
 protected:
-	wxPanel* parentPanel_;
-	wxPanel* rowPanel_;
 	wxBoxSizer* rowSizer_;
 public:
 	HotkeyPanelDynamicRow(wxPanel* parentPanel);
+	virtual ~HotkeyPanelDynamicRow();
 	virtual void CreateRowUI();
     virtual void UpdateUI();
+	virtual void UpdateRow(HotkeyData data);
 	virtual wxPanel* GetPanel();
-	virtual void GetRowAction();
+	virtual std::shared_ptr<InputCommand> GetRowAction() = 0;
 protected:
 	virtual void CreateRowPanel();
 };

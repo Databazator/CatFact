@@ -19,6 +19,7 @@ public:
 	InputSender();
 	void SendStringInput(const std::string& input, int sleepDurationMs = 5);
 	void SendEnter(int sleepDurationMs = 50);
+	void SendUnicode(const WORD& key, int sleepDurationMs = 50);
 	void ReleaseModifiers();
 private:
 	void SendKey(const Key& key, bool keyUp);

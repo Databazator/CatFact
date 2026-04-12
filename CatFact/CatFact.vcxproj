@@ -132,21 +132,31 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="App.h" />
+    <ClInclude Include="AppContext.h" />
+    <ClInclude Include="ClearModifiersInputCommand.h" />
     <ClInclude Include="ConfigManager.h" />
+    <ClInclude Include="EmptyInputCommand.h" />
     <ClInclude Include="FactManager.h" />
     <ClInclude Include="FallbackFacts.h" />
+    <ClInclude Include="HotkeyData.h" />
     <ClInclude Include="HotkeyInputFactRow.h" />
     <ClInclude Include="HotkeyInputKeyRow.h" />
     <ClInclude Include="HotkeyPanel.h" />
     <ClInclude Include="HotkeyManager.h" />
     <ClInclude Include="HotkeyPanelDynamicRow.h" />
     <ClInclude Include="HotkeyTitleRow.h" />
+    <ClInclude Include="InputCommand.h" />
+    <ClInclude Include="InputEnterCommand.h" />
+    <ClInclude Include="InputFactCommand.h" />
+    <ClInclude Include="InputKeyCommand.h" />
     <ClInclude Include="InputSender.h" />
     <ClInclude Include="MainFrame.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="App.cpp" />
+    <ClCompile Include="ClearModifiersInputCommand.cpp" />
     <ClCompile Include="ConfigManager.cpp" />
+    <ClCompile Include="EmptyInputCommand.cpp" />
     <ClCompile Include="FactManager.cpp" />
     <ClCompile Include="FallbackFacts.cpp" />
     <ClCompile Include="HotkeyInputFactRow.cpp" />
@@ -155,6 +165,9 @@
     <ClCompile Include="HotkeyManager.cpp" />
     <ClCompile Include="HotkeyPanelDynamicRow.cpp" />
     <ClCompile Include="HotkeyTitleRow.cpp" />
+    <ClCompile Include="InputEnterCommand.cpp" />
+    <ClCompile Include="InputFactCommand.cpp" />
+    <ClCompile Include="InputKeyCommand.cpp" />
     <ClCompile Include="InputSender.cpp" />
     <ClCompile Include="MainFrame.cpp" />
   </ItemGroup>

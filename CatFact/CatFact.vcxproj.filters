@@ -37,6 +37,12 @@
     <Filter Include="Header Files\UI\HotkeyPanel\Rows">
       <UniqueIdentifier>{8e073ecb-d2c5-4a9f-a75c-7d7f375349dd}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\InputCommands">
+      <UniqueIdentifier>{86fba835-34f1-4368-9a7e-3501889bf1e4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\InputCommands">
+      <UniqueIdentifier>{75d04126-d640-423f-b723-c01dc89abab6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="App.h">
@@ -73,7 +79,31 @@
       <Filter>Header Files\UI\HotkeyPanel</Filter>
     </ClInclude>
     <ClInclude Include="HotkeyInputKeyRow.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\UI\HotkeyPanel\Rows</Filter>
+    </ClInclude>
+    <ClInclude Include="AppContext.h">
+      <Filter>Header Files\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="InputCommand.h">
+      <Filter>Header Files\InputCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="ClearModifiersInputCommand.h">
+      <Filter>Header Files\InputCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="InputEnterCommand.h">
+      <Filter>Header Files\InputCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="InputFactCommand.h">
+      <Filter>Header Files\InputCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="InputKeyCommand.h">
+      <Filter>Header Files\InputCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="EmptyInputCommand.h">
+      <Filter>Header Files\InputCommands</Filter>
+    </ClInclude>
+    <ClInclude Include="HotkeyData.h">
+      <Filter>Header Files\UI</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -111,7 +141,22 @@
       <Filter>Source Files\UI\HotkeyPanel\Rows</Filter>
     </ClCompile>
     <ClCompile Include="HotkeyInputKeyRow.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\UI\HotkeyPanel\Rows</Filter>
+    </ClCompile>
+    <ClCompile Include="ClearModifiersInputCommand.cpp">
+      <Filter>Source Files\InputCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="InputEnterCommand.cpp">
+      <Filter>Source Files\InputCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="InputFactCommand.cpp">
+      <Filter>Source Files\InputCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="InputKeyCommand.cpp">
+      <Filter>Source Files\InputCommands</Filter>
+    </ClCompile>
+    <ClCompile Include="EmptyInputCommand.cpp">
+      <Filter>Source Files\InputCommands</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

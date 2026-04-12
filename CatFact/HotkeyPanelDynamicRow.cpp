@@ -1,8 +1,11 @@
 #include "HotkeyPanelDynamicRow.h"
 
-HotkeyPanelDynamicRow::HotkeyPanelDynamicRow(wxPanel* parentPanel)
+HotkeyPanelDynamicRow::HotkeyPanelDynamicRow(wxPanel* parentPanel): wxPanel(parentPanel), rowSizer_(nullptr)
+{	
+}
+
+HotkeyPanelDynamicRow::~HotkeyPanelDynamicRow()
 {
-	parentPanel_ = parentPanel;
 }
 
 void HotkeyPanelDynamicRow::CreateRowUI()
@@ -13,17 +16,17 @@ void HotkeyPanelDynamicRow::UpdateUI()
 {
 }
 
-wxPanel* HotkeyPanelDynamicRow::GetPanel()
+void HotkeyPanelDynamicRow::UpdateRow(HotkeyData data)
 {
-	return rowPanel_;
+
 }
 
-void HotkeyPanelDynamicRow::GetRowAction()
+wxPanel* HotkeyPanelDynamicRow::GetPanel()
 {
+	return this;
 }
 
 void HotkeyPanelDynamicRow::CreateRowPanel()
-{
-	rowPanel_ = new wxPanel(parentPanel_, wxID_ANY);
+{	
 	rowSizer_ = new wxBoxSizer(wxHORIZONTAL);
 }

@@ -10,6 +10,8 @@
 
 namespace fs = std::filesystem;
 
+const std::string FACTS_FOLDER = "Facts";
+
 FactManager::FactManager() {
 	InitializeFacts();
 	InitializeRandomGenerator();
@@ -23,6 +25,11 @@ std::string FactManager::GetStatusMessage()
 std::vector<std::string>& FactManager::GetSetNames()
 {
 	return setNames_;
+}
+
+fs::path FactManager::GetFactsPath()
+{
+	return fs::current_path() / FACTS_FOLDER;
 }
 
 std::string FactManager::GetRandomFact(const std::string& setName)
@@ -71,7 +78,7 @@ bool FactManager::LoadFacts()
 	setNames_.clear();
 
 	// -------------------------------- Use fallback set for now --------------------------------------------
-	bool loadSuccessful = false;//LoadFactSetsFromFiles(); // load facts from directory 
+	bool loadSuccessful = LoadFactSetsFromFiles(); // load facts from directory 
 
 	if (!loadSuccessful) // if that fails, load fallback facts
 	{
@@ -104,7 +111,7 @@ bool FactManager::LoadFactSetsFromFiles()
 	// ---------------------------------------------------------
 	// find fact files
 
-	fs::path factsPath = fs::current_path() / "Facts";
+	fs::path factsPath = GetFactsPath();
 	if (fs::exists(factsPath) && fs::is_directory(factsPath))
 	{
 		for (const auto file : fs::directory_iterator(factsPath))
@@ -138,8 +145,8 @@ bool FactManager::LoadFactSetsFromFiles()
 	return false;
 }
 
-void FactManager::LoadFallbackFacts()
+void FactManager::LoadFallbackFacts(std::string defaultSetName)
 {
-	factSets_["DefaultFacts"] = FallbackFacts().GetFacts();
-	setNames_.push_back("DefaultFacts");
+	factSets_[defaultSetName] = FallbackFacts().GetFacts();
+	setNames_.push_back(defaultSetName);
 }

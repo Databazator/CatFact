@@ -8,9 +8,10 @@ class HotkeyInputFactRow: public HotkeyPanelDynamicRow
 	wxChoice* setChoice_;
 
 public:
-	HotkeyInputFactRow(wxPanel* panel, std::vector<std::string>& setNames);
+	HotkeyInputFactRow(wxPanel* panel, std::vector<std::string>& setNames);	
 	void CreateRowUI() override;
 	void UpdateUI() override;
-	void GetRowAction() override;
+	void UpdateRow(HotkeyData data) override;
+	std::shared_ptr<InputCommand> GetRowAction() override;
 };
 

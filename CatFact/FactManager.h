@@ -4,6 +4,7 @@
 #include <random>
 #include <memory>
 #include <unordered_map>
+#include <filesystem>
 
 class FactManager
 {
@@ -19,10 +20,11 @@ public:
 	bool LoadFacts();
 	std::string GetStatusMessage();
 	std::vector<std::string>& GetSetNames();
+	static std::filesystem::path GetFactsPath();
 private:
 	void InitializeFacts();
 	void InitializeRandomGenerator();
 	bool ReadFile(std::string path, std::vector<std::string>& lines);
 	bool LoadFactSetsFromFiles();
-	void LoadFallbackFacts();
+	void LoadFallbackFacts(std::string defaultSetName = "DefaultFacts");
 };

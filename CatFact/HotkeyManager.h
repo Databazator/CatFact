@@ -7,23 +7,17 @@
 #include <windows.h>
 
 
-struct HotkeyAction {
-	int id;
-	int modifiers;
-	int virtualKey;
-	std::function<void()> action;
-};
-
 class HotkeyManager
 {
-	int nextHotkeyId_ = 1;
-	std::unordered_map<int, HotkeyAction> hotkeyActions_;
+	int nextHotkeyId_ = 1;	
 public:
 	HotkeyManager();
-	void HandleHotkeyEvent(int eventId);
+	int GetNewId();
+	
+	/*void HandleHotkeyEvent(int eventId);
 	int Register(wxFrame* frame, int modifiers, int vk, std::function<void()> callback);
 	void Unregister(wxFrame* frame, int hotkeyId);
-	void UnregisterAllHotkeys(wxFrame* frame);
+	void UnregisterAllHotkeys(wxFrame* frame);*/
 };
 
 
