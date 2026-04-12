@@ -16,7 +16,7 @@ MainFrame::MainFrame(const wxString& title, const wxSize& windowSize, const AppC
 }
 
 MainFrame::~MainFrame()
-{	
+{
 }
 
 void MainFrame::CreateUI() {
@@ -25,6 +25,9 @@ void MainFrame::CreateUI() {
 	int width, height;
 	this->GetSize(&width, &height);
 	int buttonWidth = 100;
+
+	loadStatusText_ = new wxStaticText(mainPanel_, wxID_ANY, "text", wxPoint(5, 5));
+	SetLoadStatusText(context_.factManager.GetLastLoadSuccess());
 
 	toggleCatFactButton_ = new wxButton(mainPanel_, wxID_ANY, "Start Fact", wxPoint(windowSize_.x / 2 - buttonWidth / 2, 30), wxSize(buttonWidth, 50));
 	toggleCatFactButton_->Bind(wxEVT_BUTTON, &MainFrame::OnToggleCatFactButtonClicked, this);
@@ -51,7 +54,7 @@ void MainFrame::OnHotkeyActivated(wxKeyEvent& event)
 				hotkey->HandleHotkeyActivation();
 				break;
 			}
-		}		
+		}
 	}
 }
 
@@ -106,35 +109,39 @@ void MainFrame::CreateMenu() {
 
 	SetMenuBar(menuBar);
 	Bind(wxEVT_MENU, [this](wxCommandEvent& event) {
-		if (event.GetId() == wxID_EXIT) {
-			Close();
-		}
-		else if (event.GetId() == MenuPanelID::RELOAD_FACTS)
+		int id = event.GetId();
+		switch (id)
 		{
+		case wxID_EXIT:
+			Close();
+			break;
+		case MenuPanelID::RELOAD_FACTS:
 			ReloadFacts();
+			break;
+		case MenuPanelID::FACTS_LOCATION:
+			OpenFactsLocation();
+			break;
 		}
-		});	
+		});
 }
 
 void MainFrame::CreateHotkeyPanels()
 {
-	mainSizer_ = new wxBoxSizer(wxHORIZONTAL);
+	mainSizer_ = new wxGridSizer(1, 3, wxSize(5, 5));
 	hotkeyPanels_ = std::vector<std::unique_ptr<HotkeyPanel>>();
 
-	hotkeyPanels_.push_back(std::make_unique<HotkeyPanel>(mainPanel_, this, context_, 100, MOD_ALT | MOD_NOREPEAT, 'Q', true));
-	hotkeyPanels_.push_back(std::make_unique<HotkeyPanel>(mainPanel_, this, context_, 100, MOD_ALT | MOD_NOREPEAT, 'F', false));
+	hotkeyPanels_.push_back(std::make_unique<HotkeyPanel>(mainPanel_, this, context_, 120, MOD_ALT | MOD_NOREPEAT, 'Q', true));
+	hotkeyPanels_.push_back(std::make_unique<HotkeyPanel>(mainPanel_, this, context_, 120, MOD_ALT | MOD_NOREPEAT, 'X', true));
+	hotkeyPanels_.push_back(std::make_unique<HotkeyPanel>(mainPanel_, this, context_, 120, MOD_ALT | MOD_NOREPEAT, 'F', false));
+	//hotkeyPanels_.push_back(std::make_unique<HotkeyPanel>(mainPanel_, this, context_, 120, MOD_ALT | MOD_NOREPEAT, 'C', false));
 
 	for (auto& panel : hotkeyPanels_)
 	{
 		panel->SetFactSetNames(context_.factManager.GetSetNames());
 		panel->CreatePanelUI();
+
+		mainSizer_->Add(panel->GetPanel(), 1, wxEXPAND | wxALL, 5);
 	}
-
-	wxPanel* h1Panel = hotkeyPanels_[0]->GetPanel();
-	wxPanel* h2Panel = hotkeyPanels_[1]->GetPanel();
-
-	mainSizer_->Add(h1Panel, 1, wxEXPAND | wxALL, 5);
-	mainSizer_->Add(h2Panel, 1, wxEXPAND | wxALL, 5);
 
 	mainPanel_->SetSizer(mainSizer_);
 }
@@ -157,7 +164,8 @@ void MainFrame::UnregisterHotkeys()
 
 void MainFrame::ReloadFacts()
 {
-	context_.factManager.LoadFacts();
+	bool load = context_.factManager.LoadFacts();
+	SetLoadStatusText(load);
 
 	std::vector<std::string>& sets = context_.factManager.GetSetNames();
 
@@ -171,7 +179,15 @@ void MainFrame::ReloadFacts()
 
 void MainFrame::OpenFactsLocation()
 {
+	context_.factManager.OpenFactsLocationInExplorer();
+}
 
+void MainFrame::SetLoadStatusText(bool loadSuccess)
+{
+	const std::string& str = context_.factManager.GetStatusMessage();
+	loadStatusText_->SetLabelText(str);
+
+	loadStatusText_->SetForegroundColour(loadSuccess ? *wxGREEN : *wxRED);
 }
 
 void MainFrame::CreateStaticHotkeyInfopanel(wxPanel* panel, const wxSize& size, const int vertOffset)

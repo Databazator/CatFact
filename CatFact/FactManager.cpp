@@ -8,18 +8,26 @@
 #include <fstream>
 #include <filesystem>
 
+#include <Windows.h>
+#include <shellapi.h>
+
 namespace fs = std::filesystem;
 
 const std::string FACTS_FOLDER = "Facts";
 
-FactManager::FactManager() {
+FactManager::FactManager() : statusMessage_() {
 	InitializeFacts();
 	InitializeRandomGenerator();
 }
 
-std::string FactManager::GetStatusMessage()
+const bool FactManager::GetLastLoadSuccess()
 {
-	return std::string{};
+	return factsLoaded_;
+}
+
+const std::string& FactManager::GetStatusMessage()
+{
+	return statusMessage_;
 }
 
 std::vector<std::string>& FactManager::GetSetNames()
@@ -58,6 +66,20 @@ std::string FactManager::GetRandomFact(const std::string& setName)
 	return std::string{};
 }
 
+std::string FactManager::GetRandomFact()
+{
+	//select random set and then return a random fact from it
+	int index = 0;
+	if(setNames_.empty()) return std::string{};
+	if (setNames_.size() > 1)
+	{
+		std::uniform_int_distribution<> distribution(0, setNames_.size() - 1);
+		index = distribution(*generator_);
+	}
+
+	return GetRandomFact(setNames_[index]);
+}
+
 void FactManager::InitializeFacts()
 {
 	factSets_ = std::unordered_map<std::string, std::vector<std::string>> {};
@@ -77,17 +99,35 @@ bool FactManager::LoadFacts()
 	factSets_.clear();
 	setNames_.clear();
 
-	// -------------------------------- Use fallback set for now --------------------------------------------
-	bool loadSuccessful = LoadFactSetsFromFiles(); // load facts from directory 
+	factsLoaded_ = LoadFactSetsFromFiles(); // load facts from directory 
 
-	if (!loadSuccessful) // if that fails, load fallback facts
+	if (!factsLoaded_) // if that fails, load fallback facts
 	{
+		statusMessage_ += " Loaded fallback facts";
 		LoadFallbackFacts();
 	}
 
-	return loadSuccessful;
+	return factsLoaded_;
 }
 
+void FactManager::OpenFactsLocationInExplorer()
+{
+	fs::path factsPath = GetFactsPath();
+	
+	if (!fs::exists(factsPath) || !fs::is_directory(factsPath))
+	{
+		fs::create_directories(factsPath);
+	}
+
+	ShellExecuteW(
+		nullptr,
+		L"explore",
+		factsPath.c_str(),
+		nullptr,
+		nullptr,
+		SW_SHOWNORMAL
+	);
+}
 
 bool FactManager::ReadFile(std::string path, std::vector<std::string>& lines)
 {
@@ -124,6 +164,7 @@ bool FactManager::LoadFactSetsFromFiles()
 	}
 	else
 	{
+		statusMessage_ = "Facts directory not found!";
 		return false;
 	}
 	// ----------------------------------------------------------
@@ -140,9 +181,15 @@ bool FactManager::LoadFactSetsFromFiles()
 	}
 
 	if (!files.empty())
+	{
+		statusMessage_ = "Facts loaded";
 		return true;
-
-	return false;
+	}
+	else
+	{
+		statusMessage_ = "No facts found in facts directory!";
+		return false;
+	}
 }
 
 void FactManager::LoadFallbackFacts(std::string defaultSetName)

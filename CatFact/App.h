@@ -9,7 +9,7 @@
 
 class App : public wxApp
 {
-	const wxSize defaultWindowSize_ = wxSize(600, 250);
+	const wxSize defaultWindowSize_ = wxSize(600, 220);
 public:
 	bool OnInit();
 private:

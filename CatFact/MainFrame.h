@@ -27,8 +27,9 @@ class MainFrame : public wxFrame
 
 	std::vector<std::unique_ptr<HotkeyPanel>> hotkeyPanels_;
 
-	wxBoxSizer* mainSizer_;
+	wxGridSizer* mainSizer_;
 
+	wxStaticText* loadStatusText_;
 	wxButton* toggleCatFactButton_;
 	wxButton* testButton_;
 	wxTextCtrl* testTextCtrl_;
@@ -46,6 +47,8 @@ private:
 
 	void ReloadFacts();
 	void OpenFactsLocation();
+
+	void SetLoadStatusText(bool loadSuccess);
 
 	void OnHotkeyActivated(wxKeyEvent& event);
 
